@@ -23,9 +23,9 @@ export function renderHomePage(container, navigate) {
             <button class="btn btn-lg btn-glass" id="hero-qr-btn">📱 Quét mã QR</button>
           </div>
           <div class="hero-stats">
-            <div class="hero-stat"><strong>20+</strong><span>Trò chơi &amp; Tiện ích</span></div>
+            <div class="hero-stat"><strong>18+</strong><span>Trò chơi &amp; Công cụ</span></div>
             <div class="hero-stat"><strong>AI</strong><span>Soạn SKKN &amp; Đề thi</span></div>
-            <div class="hero-stat"><strong>0₫</strong><span>Dùng thử miễn phí</span></div>
+            <div class="hero-stat"><strong>PIN</strong><span>Học sinh vào ngay</span></div>
             <div class="hero-stat"><strong>100%</strong><span>Chạy ngay trên web</span></div>
           </div>
         </div>
@@ -92,7 +92,6 @@ export function renderHomePage(container, navigate) {
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-lg hero-cta-white" id="strip-materials-btn">📚 Kho học liệu mẫu</button>
-            <button class="btn btn-lg btn-glass" id="strip-pricing-btn">💰 Xem bảng giá</button>
           </div>
         </div>
       </div>
@@ -182,7 +181,6 @@ export function renderHomePage(container, navigate) {
   });
   container.querySelector('#hero-join-btn').addEventListener('click', () => navigate('/thamgia'));
   container.querySelector('#strip-materials-btn').addEventListener('click', () => navigate('/teaching-materials'));
-  container.querySelector('#strip-pricing-btn').addEventListener('click', () => navigate('/bang-gia'));
 
   container.querySelector('#hero-qr-btn').addEventListener('click', () => {
     const joinUrl = `${window.location.origin}${window.location.pathname}#/thamgia`;

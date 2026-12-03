@@ -11,4 +11,4 @@ Trang web dạy học tương tác được xây dựng cho **Cô giáo: Hương
 - **Đồng Hồ Đếm Ngược (`#/class-timer`)**: 4 chủ đề (Cổ điển, Bom hẹn giờ, Tên lửa, Đồng hồ cát) hỗ trợ toàn màn hình.
 - **Rồng Ngủ - Quản Lý Tiếng Ồn (`#/noise-tracker`)**: Đo độ ồn qua Micro hoặc thanh mô phỏng.
 - **Trợ Lý AI Giáo Viên (`#/ai-tools`)**: Soạn SKKN, đề trắc nghiệm, nhận xét học bạ VnEdu, giáo án 5512; hỗ trợ tải file `.doc` và gắn Gemini API Key cá nhân tùy chọn.
-- **Học Sinh Tham Gia (`#/thamgia`)**, **Kho Học Liệu (`#/teaching-materials`)**, **Bảng Giá (`#/bang-gia`)**.
+- **Học Sinh Tham Gia (`#/thamgia`)**, **Kho Học Liệu (`#/teaching-materials`)**.

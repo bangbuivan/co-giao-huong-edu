@@ -1,5 +1,5 @@
 /**
- * Catalog data, pricing tiers, and built-in Vietnamese classroom presets
+ * Catalog data and built-in Vietnamese classroom presets
  * for Cô giáo: Hương platform.
  */
 
@@ -230,60 +230,6 @@ export const TOOLS_CATALOG = [
     live: true,
     route: '/zombie-defense',
     description: 'Phòng thủ cổng thành trước đợt Zombie hoặc ghép nối các toa tàu theo chuỗi kiến thức.'
-  }
-];
-
-export const PRICING_PLANS = [
-  {
-    id: 'free',
-    name: 'Gói Miễn Phí',
-    price: '0₫',
-    unit: '/ mãi mãi',
-    badge: 'Dùng thử ngay',
-    featured: false,
-    description: 'Trải nghiệm các trò chơi lớp học và tiện ích cơ bản hoàn toàn miễn phí.',
-    features: [
-      '✅ Vòng quay may mắn & Đua vịt không giới hạn',
-      '✅ Kéo co kiến thức & Lật mảnh ghép mẫu',
-      '✅ Đồng hồ đếm ngược 4 chủ đề lớp học',
-      '✅ Thẻ lật Flashcard & Quản lý tiếng ồn',
-      '✅ Tham gia lớp học bằng mã PIN demo'
-    ],
-    cta: 'Dùng miễn phí ngay'
-  },
-  {
-    id: 'fullgame',
-    name: 'Gói FullGame — Trọn bộ Tương tác',
-    price: '200.000₫',
-    unit: '/ năm',
-    badge: 'Được ưa chuộng nhất',
-    featured: true,
-    description: 'Mở khóa toàn bộ 20+ trò chơi tương tác, lưu trữ đám mây và báo cáo chi tiết từng học sinh.',
-    features: [
-      '👑 Mở khóa không giới hạn 20+ trò chơi dạy học',
-      '👑 Lưu danh sách nhiều lớp học & ngân hàng đề',
-      '👑 Xuất báo cáo kết quả học sinh ra Excel',
-      '👑 Tùy chỉnh âm thanh, hình ảnh & thương hiệu lớp',
-      '👑 Hỗ trợ kỹ thuật 1-1 từ đội ngũ Cô giáo Hương'
-    ],
-    cta: 'Đăng ký gói FullGame'
-  },
-  {
-    id: 'fullai',
-    name: 'Gói FullAI — Trợ lý Chuyên môn',
-    price: '250.000₫',
-    unit: '/ năm',
-    badge: 'Tiết kiệm 80% thời gian',
-    featured: false,
-    description: 'Trọn bộ trợ lý AI hỗ trợ soạn SKKN, biện pháp GVG, đề thi ma trận 7991 và nhận xét học bạ.',
-    features: [
-      '🤖 AI viết Sáng kiến kinh nghiệm (SKKN) chuyên sâu',
-      '🤖 AI soạn Biện pháp Giáo viên giỏi các cấp',
-      '🤖 Tạo đề thi + ma trận + đặc tả chuẩn BGD',
-      '🤖 Viết nhận xét học bạ hàng loạt nhanh chóng',
-      '🤖 Xuất file Word (.doc/.docx) chuẩn Nghị định 30'
-    ],
-    cta: 'Đăng ký gói FullAI'
   }
 ];
 

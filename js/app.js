@@ -1,6 +1,5 @@
 import { BRAND } from './data.js';
 import { renderHomePage } from './pages/home.js';
-import { renderPricingPage } from './pages/pricing.js';
 import { renderStudentJoinPage } from './pages/studentJoin.js';
 import { renderMaterialsPage } from './pages/materials.js';
 import { renderWheelQuizPage } from './tools/wheelQuiz.js';
@@ -25,7 +24,6 @@ let teacherSession = loadStorage('cgh_teacher_user', { name: 'Cô giáo Hương'
 
 const ROUTES = {
   '/': renderHomePage,
-  '/bang-gia': renderPricingPage,
   '/thamgia': renderStudentJoinPage,
   '/teaching-materials': renderMaterialsPage,
   '/wheel-quiz': renderWheelQuizPage,
@@ -78,7 +76,6 @@ function renderNavbar(activePath) {
         <a href="#/tug-of-war-game" class="nav-link ${activePath === '/tug-of-war-game' ? 'active' : ''}">Kéo co</a>
         <a href="#/ai-tools" class="nav-link ${activePath === '/ai-tools' ? 'active' : ''}">Công cụ AI</a>
         <a href="#/teaching-materials" class="nav-link ${activePath === '/teaching-materials' ? 'active' : ''}">Học liệu</a>
-        <a href="#/bang-gia" class="nav-link ${activePath === '/bang-gia' ? 'active' : ''}">Bảng giá</a>
       </nav>
 
       <div class="nav-actions">
@@ -182,16 +179,6 @@ function renderFooter() {
             <li><a href="#/thamgia">Học Sinh Tham Gia</a></li>
           </ul>
         </div>
-
-        <div>
-          <h4>Thông tin</h4>
-          <ul>
-            <li><a href="#/bang-gia">💰 Bảng giá &amp; Gói dịch vụ</a></li>
-            <li><a href="#/teaching-materials">📚 Kho học liệu mẫu</a></li>
-            <li><a href="#/" id="footer-privacy">Chính sách bảo mật</a></li>
-            <li><a href="#/" id="footer-terms">Điều khoản sử dụng</a></li>
-          </ul>
-        </div>
       </div>
 
       <div class="footer-bottom">
@@ -200,22 +187,6 @@ function renderFooter() {
       </div>
     </div>
   `;
-
-  footer.querySelector('#footer-privacy').addEventListener('click', (e) => {
-    e.preventDefault();
-    openModal(
-      '🔒 Chính sách bảo mật',
-      `<p style="margin-top:0;color:var(--color-text-secondary);">Mọi danh sách học sinh, câu hỏi và khóa API cá nhân trên nền tảng <strong>${escapeHtml(BRAND.name)}</strong> đều được lưu cục bộ trên trình duyệt của thầy cô, không chia sẻ dữ liệu học sinh cho bên thứ ba.</p>`
-    );
-  });
-
-  footer.querySelector('#footer-terms').addEventListener('click', (e) => {
-    e.preventDefault();
-    openModal(
-      '📜 Điều khoản sử dụng',
-      `<p style="margin-top:0;color:var(--color-text-secondary);">Nền tảng phục vụ mục đích giảng dạy, tổ chức trò chơi học tập và hỗ trợ chuyên môn giáo viên. Học sinh tham gia qua mã PIN không cần tạo tài khoản cá nhân.</p>`
-    );
-  });
 }
 
 function renderRoute() {
