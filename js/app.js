@@ -10,6 +10,14 @@ import { renderFlashcardPage } from './tools/flashcard.js';
 import { renderClassTimerPage } from './tools/classTimer.js';
 import { renderNoiseTrackerPage } from './tools/noiseTracker.js';
 import { renderAiToolsPage } from './tools/aiTools.js';
+import { renderInteractiveVideoPage } from './tools/interactiveVideo.js';
+import { renderInteractiveImagePage } from './tools/interactiveImage.js';
+import { renderPanoramaMuseumPage } from './tools/panoramaMuseum.js';
+import { renderCrosswordPage } from './tools/crossword.js';
+import { renderHandSlashPage } from './tools/handSlash.js';
+import { renderPaperModePage } from './tools/paperMode.js';
+import { renderMindMapPage } from './tools/mindMap.js';
+import { renderZombieDefensePage } from './tools/zombieDefense.js';
 import { escapeHtml, isMuted, loadStorage, openModal, saveStorage, setMuted, showToast } from './utils.js';
 
 let currentCleanup = null;
@@ -26,7 +34,15 @@ const ROUTES = {
   '/flashcard': renderFlashcardPage,
   '/class-timer': renderClassTimerPage,
   '/noise-tracker': renderNoiseTrackerPage,
-  '/ai-tools': renderAiToolsPage
+  '/ai-tools': renderAiToolsPage,
+  '/interactive-video': renderInteractiveVideoPage,
+  '/interactive-image': renderInteractiveImagePage,
+  '/panorama-museum': renderPanoramaMuseumPage,
+  '/crossword-puzzle': renderCrosswordPage,
+  '/hand-slash-quiz': renderHandSlashPage,
+  '/paper-mode': renderPaperModePage,
+  '/mind-map': renderMindMapPage,
+  '/zombie-defense': renderZombieDefensePage
 };
 
 export function navigate(path) {

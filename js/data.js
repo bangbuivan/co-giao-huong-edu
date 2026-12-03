@@ -129,15 +129,11 @@ export const TOOLS_CATALOG = [
     category: 'games',
     icon: '🎬',
     iconBg: '#ffedd5',
-    badge: 'Mô tả & Mẫu',
-    badgeClass: 'badge-pro',
-    live: false,
-    description: 'Tạo bài giảng video có câu hỏi trắc nghiệm bật lên tự động tại các mốc thời gian quy định.',
-    guideSteps: [
-      'Chọn video bài giảng từ YouTube hoặc tệp MP4.',
-      'Đánh dấu mốc thời gian (ví dụ 01:30, 03:45) và gắn câu hỏi trắc nghiệm.',
-      'Học sinh xem đến mốc sẽ tạm dừng để trả lời trước khi xem tiếp.'
-    ]
+    badge: 'Chạy ngay',
+    badgeClass: 'badge-live',
+    live: true,
+    route: '/interactive-video',
+    description: 'Tạo bài giảng video có câu hỏi trắc nghiệm bật lên tự động tại các mốc thời gian quy định.'
   },
   {
     id: 'interactive-image',
@@ -145,15 +141,11 @@ export const TOOLS_CATALOG = [
     category: 'games',
     icon: '🖼️',
     iconBg: '#f3e8ff',
-    badge: 'Mô tả & Mẫu',
-    badgeClass: 'badge-pro',
-    live: false,
-    description: 'Đặt các điểm chạm (hotspot) lên bản đồ, sơ đồ giải phẫu hoặc tranh minh họa kèm câu hỏi.',
-    guideSteps: [
-      'Tải lên sơ đồ tư duy, bản đồ địa lý hoặc tranh cấu tạo sinh học.',
-      'Chạm vào từng vị trí để thêm ghi chú hoặc câu hỏi kiểm tra.',
-      'Chiếu lên bảng tương tác cho học sinh lên chạm và giải đáp.'
-    ]
+    badge: 'Chạy ngay',
+    badgeClass: 'badge-live',
+    live: true,
+    route: '/interactive-image',
+    description: 'Đặt các điểm chạm (hotspot) lên bản đồ, sơ đồ giải phẫu hoặc tranh minh họa kèm câu hỏi.'
   },
   {
     id: 'panorama-museum',
@@ -161,15 +153,11 @@ export const TOOLS_CATALOG = [
     category: 'games',
     icon: '🏛️',
     iconBg: '#e0f2fe',
-    badge: 'Mô tả & Mẫu',
-    badgeClass: 'badge-pro',
-    live: false,
-    description: 'Triển lãm sản phẩm học tập của học sinh trong không gian phòng tranh 3D hoặc ảnh toàn cảnh 360°.',
-    guideSteps: [
-      'Tạo phòng trưng bày chủ đề (Mỹ thuật, Lịch sử địa phương, STEM).',
-      'Tải ảnh sản phẩm của từng nhóm học sinh lên khung tranh ảo.',
-      'Cả lớp cùng tham quan và bình chọn tác phẩm ấn tượng.'
-    ]
+    badge: 'Chơi ngay',
+    badgeClass: 'badge-live',
+    live: true,
+    route: '/panorama-museum',
+    description: 'Triển lãm sản phẩm học tập của học sinh trong không gian phòng tranh 3D xoay tương tác.'
   },
   {
     id: 'crossword',
@@ -177,47 +165,35 @@ export const TOOLS_CATALOG = [
     category: 'games',
     icon: '🔤',
     iconBg: '#fef9c3',
-    badge: 'Mô tả & Mẫu',
-    badgeClass: 'badge-pro',
-    live: false,
-    description: 'Tạo bảng ô chữ hàng ngang và từ khóa hàng dọc giúp củng cố kiến thức cuối tiết học.',
-    guideSteps: [
-      'Nhập từ khóa hàng dọc và danh sách gợi ý từng hàng ngang.',
-      'Học sinh chọn số hàng ngang, đọc gợi ý và điền đáp án.',
-      'Gợi ý dùng ngay tính năng Lật Mảnh Ghép để tổ chức tương tự trên lớp.'
-    ]
+    badge: 'Chơi ngay',
+    badgeClass: 'badge-live',
+    live: true,
+    route: '/crossword-puzzle',
+    description: 'Tạo bảng ô chữ hàng ngang và từ khóa hàng dọc giúp củng cố kiến thức cuối tiết học.'
   },
   {
     id: 'hand-slash',
-    title: 'Chém Hoa Quả / Nghiêng Đầu AI',
+    title: 'Chém Hoa Quả - Bắt Đáp Án',
     category: 'games',
     icon: '✋',
     iconBg: '#fce7f3',
-    badge: 'AI Camera',
-    badgeClass: 'badge-ai',
-    live: false,
-    description: 'Nhận diện cử chỉ tay hoặc nghiêng đầu qua camera để học sinh vận động chọn đáp án đúng.',
-    guideSteps: [
-      'Bật camera máy tính chiếu lên màn hình lớn.',
-      'Học sinh giơ tay chém đáp án hoặc nghiêng đầu trái/phải để chọn A/B.',
-      'Phù hợp hoạt động khởi động 3-5 phút đầu giờ.'
-    ]
+    badge: 'Chơi ngay',
+    badgeClass: 'badge-live',
+    live: true,
+    route: '/hand-slash-quiz',
+    description: 'Lướt tay/chuột chém trái cây mang đáp án đúng bay trên màn hình đầy hào hứng.'
   },
   {
     id: 'paper-mode',
-    title: 'Chế Độ Giấy (Quét Thẻ A/B/C/D)',
+    title: 'Chế Độ Giấy (Thẻ A/B/C/D)',
     category: 'utilities',
     icon: '📄',
     iconBg: '#fef3c7',
-    badge: 'Beta',
+    badge: 'Chạy ngay',
     badgeClass: 'badge-beta',
-    live: false,
-    description: 'Quét thẻ giấy in sẵn của học sinh bằng camera để chấm trắc nghiệm cả lớp không cần điện thoại.',
-    guideSteps: [
-      'In bộ thẻ mã QR A/B/C/D phát cho mỗi học sinh đầu năm.',
-      'Học sinh giơ thẻ theo cạnh đáp án muốn chọn.',
-      'Giáo viên quét một lượt qua lớp để tổng hợp tỷ lệ đúng sai ngay lập tức.'
-    ]
+    live: true,
+    route: '/paper-mode',
+    description: 'Học sinh giơ thẻ giấy A/B/C/D — giáo viên chấm trắc nghiệm cả lớp không cần điện thoại.'
   },
   {
     id: 'ai-exam',
@@ -233,19 +209,15 @@ export const TOOLS_CATALOG = [
   },
   {
     id: 'mind-map',
-    title: 'Sơ Đồ Tư Duy & Hành Trình Học Tập',
+    title: 'Sơ Đồ Tư Duy Tương Tác',
     category: 'utilities',
     icon: '🧠',
     iconBg: '#dcfce7',
-    badge: 'Mô tả & Mẫu',
-    badgeClass: 'badge-pro',
-    live: false,
-    description: 'Hệ thống hóa kiến thức bài học theo nhánh trực quan và chặng thử thách cho học sinh.',
-    guideSteps: [
-      'Xác định chủ đề trung tâm và 3-5 nhánh ý chính.',
-      'Gắn bài tập củng cố ở cuối mỗi chặng.',
-      'Xuất ảnh hoặc chiếu trực tiếp khi tổng kết bài.'
-    ]
+    badge: 'Chạy ngay',
+    badgeClass: 'badge-live',
+    live: true,
+    route: '/mind-map',
+    description: 'Hệ thống hóa kiến thức bài học theo nhánh màu trực quan và xuất sơ đồ ảnh SVG.'
   },
   {
     id: 'zombie-defense',
@@ -253,15 +225,11 @@ export const TOOLS_CATALOG = [
     category: 'games',
     icon: '🚂',
     iconBg: '#fee2e2',
-    badge: 'Mô tả & Mẫu',
-    badgeClass: 'badge-pro',
-    live: false,
-    description: 'Trò chơi nối toa tàu theo chuỗi kiến thức và phòng thủ trả lời nhanh trước khi hết giờ.',
-    guideSteps: [
-      'Chuẩn bị bộ 8-12 câu hỏi trắc nghiệm theo mức độ tăng dần.',
-      'Chia lớp thành các nhóm thi đua ghi điểm phòng thủ.',
-      'Có thể dùng Kéo Co Kiến Thức để thi đấu đối kháng trực tiếp.'
-    ]
+    badge: 'Chơi ngay',
+    badgeClass: 'badge-live',
+    live: true,
+    route: '/zombie-defense',
+    description: 'Phòng thủ cổng thành trước đợt Zombie hoặc ghép nối các toa tàu theo chuỗi kiến thức.'
   }
 ];
 

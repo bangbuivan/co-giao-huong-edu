@@ -139,7 +139,7 @@ export function renderHomePage(container, navigate) {
             <p>${escapeHtml(tool.description)}</p>
           </div>
           <div class="tool-card-footer">
-            <span>${tool.live ? 'Mở công cụ' : 'Xem hướng dẫn & mẫu'}</span>
+            <span>Mở công cụ ngay</span>
             <span>→</span>
           </div>
         </article>
@@ -150,11 +150,8 @@ export function renderHomePage(container, navigate) {
     grid.querySelectorAll('.tool-card').forEach((card) => {
       card.addEventListener('click', () => {
         const tool = TOOLS_CATALOG.find((t) => t.id === card.dataset.id);
-        if (!tool) return;
-        if (tool.live && tool.route) {
+        if (tool && tool.route) {
           navigate(tool.route);
-        } else {
-          showToolPreviewModal(tool, navigate);
         }
       });
     });
@@ -220,34 +217,4 @@ export function renderHomePage(container, navigate) {
       }
     );
   });
-}
-
-function showToolPreviewModal(tool, navigate) {
-  const steps = (tool.guideSteps || [])
-    .map((s, i) => `<li style="margin-bottom:8px;"><strong>Bước ${i + 1}:</strong> ${escapeHtml(s)}</li>`)
-    .join('');
-  openModal(
-    `${tool.icon} ${tool.title}`,
-    `
-      <p style="color:var(--color-text-secondary);margin-top:0;">${escapeHtml(tool.description)}</p>
-      <div style="background:#f8fafc;border:1px solid var(--color-border);border-radius:12px;padding:14px 16px;margin:14px 0;">
-        <div style="font-weight:700;margin-bottom:8px;">📌 Quy trình tổ chức trên lớp:</div>
-        <ol style="margin:0;padding-left:20px;color:var(--color-text-secondary);">${steps}</ol>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
-        <button class="btn btn-outline" id="modal-try-tug">🪢 Mở Kéo Co Kiến Thức</button>
-        <button class="btn btn-primary" id="modal-try-puzzle">🧩 Mở Lật Mảnh Ghép</button>
-      </div>
-    `,
-    (root) => {
-      root.querySelector('#modal-try-tug').addEventListener('click', () => {
-        document.getElementById('modal-close-btn')?.click();
-        navigate('/tug-of-war-game');
-      });
-      root.querySelector('#modal-try-puzzle').addEventListener('click', () => {
-        document.getElementById('modal-close-btn')?.click();
-        navigate('/flip-puzzle-game');
-      });
-    }
-  );
 }
