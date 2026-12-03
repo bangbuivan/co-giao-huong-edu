@@ -1,24 +1,24 @@
-import { BRAND } from './data.js';
-import { renderHomePage } from './pages/home.js';
-import { renderStudentJoinPage } from './pages/studentJoin.js';
-import { renderMaterialsPage } from './pages/materials.js';
-import { renderLeaderboardPage } from './pages/leaderboardPage.js';
-import { renderWheelQuizPage } from './tools/wheelQuiz.js';
-import { renderTugOfWarPage } from './tools/tugOfWar.js';
-import { renderFlipPuzzlePage } from './tools/flipPuzzle.js';
-import { renderFlashcardPage } from './tools/flashcard.js';
-import { renderClassTimerPage } from './tools/classTimer.js';
-import { renderNoiseTrackerPage } from './tools/noiseTracker.js';
-import { renderAiToolsPage } from './tools/aiTools.js';
-import { renderInteractiveVideoPage } from './tools/interactiveVideo.js';
-import { renderInteractiveImagePage } from './tools/interactiveImage.js';
-import { renderPanoramaMuseumPage } from './tools/panoramaMuseum.js';
-import { renderCrosswordPage } from './tools/crossword.js';
-import { renderHandSlashPage } from './tools/handSlash.js';
-import { renderPaperModePage } from './tools/paperMode.js';
-import { renderMindMapPage } from './tools/mindMap.js';
-import { renderZombieDefensePage } from './tools/zombieDefense.js';
-import { escapeHtml, isMuted, loadStorage, openModal, saveStorage, setMuted, showToast } from './utils.js';
+import { BRAND, TOOLS_CATALOG } from './data.js?v=4';
+import { renderHomePage } from './pages/home.js?v=4';
+import { renderStudentJoinPage } from './pages/studentJoin.js?v=4';
+import { renderMaterialsPage } from './pages/materials.js?v=4';
+import { renderLeaderboardPage } from './pages/leaderboardPage.js?v=4';
+import { renderWheelQuizPage } from './tools/wheelQuiz.js?v=4';
+import { renderTugOfWarPage } from './tools/tugOfWar.js?v=4';
+import { renderFlipPuzzlePage } from './tools/flipPuzzle.js?v=4';
+import { renderFlashcardPage } from './tools/flashcard.js?v=4';
+import { renderClassTimerPage } from './tools/classTimer.js?v=4';
+import { renderNoiseTrackerPage } from './tools/noiseTracker.js?v=4';
+import { renderAiToolsPage } from './tools/aiTools.js?v=4';
+import { renderInteractiveVideoPage } from './tools/interactiveVideo.js?v=4';
+import { renderInteractiveImagePage } from './tools/interactiveImage.js?v=4';
+import { renderPanoramaMuseumPage } from './tools/panoramaMuseum.js?v=4';
+import { renderCrosswordPage } from './tools/crossword.js?v=4';
+import { renderHandSlashPage } from './tools/handSlash.js?v=4';
+import { renderPaperModePage } from './tools/paperMode.js?v=4';
+import { renderMindMapPage } from './tools/mindMap.js?v=4';
+import { renderZombieDefensePage } from './tools/zombieDefense.js?v=4';
+import { escapeHtml, isMuted, loadStorage, openModal, saveStorage, setMuted, showToast } from './utils.js?v=4';
 
 let currentCleanup = null;
 let teacherSession = loadStorage('cgh_teacher_user', { name: 'Cô giáo Hương', loggedIn: false });
@@ -47,6 +47,7 @@ const ROUTES = {
 
 export function navigate(path) {
   const clean = path.startsWith('/') ? path : `/${path}`;
+  closeMobileSidebar();
   if (window.location.hash !== `#${clean}`) {
     window.location.hash = `#${clean}`;
   } else {
@@ -60,55 +61,116 @@ function getRouteFromHash() {
   return raw && ROUTES[raw] ? raw : '/';
 }
 
-function renderNavbar(activePath) {
-  const navbar = document.getElementById('navbar');
-  navbar.innerHTML = `
-    <div class="navbar-pill">
-      <a href="#/" class="brand" id="nav-brand">
-        <div class="brand-logo">🌿</div>
+function closeMobileSidebar() {
+  document.getElementById('sidebar')?.classList.remove('open');
+  document.getElementById('sidebar-overlay')?.classList.remove('open');
+}
+
+function renderSidebar(activePath) {
+  const sidebar = document.getElementById('sidebar');
+  if (!sidebar) return;
+
+  const gameQuickLinks = TOOLS_CATALOG.filter((t) => t.category === 'games').slice(0, 7);
+  const utilityQuickLinks = TOOLS_CATALOG.filter((t) => t.category !== 'games');
+
+  sidebar.innerHTML = `
+    <div>
+      <a href="#/" class="brand">
+        <div class="brand-logo">⚡</div>
         <div class="brand-text">
-          <span>${escapeHtml(BRAND.name)}</span>
-          <span class="brand-sub">${escapeHtml(BRAND.shortTag)}</span>
+          <strong>${escapeHtml(BRAND.name)}</strong>
+          <span class="brand-sub">Classroom Studio</span>
         </div>
       </a>
 
-      <nav class="nav-links" id="nav-links">
-        <a href="#/" class="nav-link ${activePath === '/' ? 'active' : ''}">Trang chủ</a>
-        <a href="#/wheel-quiz" class="nav-link ${activePath === '/wheel-quiz' ? 'active' : ''}">Vòng quay</a>
-        <a href="#/tug-of-war-game" class="nav-link ${activePath === '/tug-of-war-game' ? 'active' : ''}">Kéo co</a>
-        <a href="#/ai-tools" class="nav-link ${activePath === '/ai-tools' ? 'active' : ''}">Công cụ AI</a>
-        <a href="#/teaching-materials" class="nav-link ${activePath === '/teaching-materials' ? 'active' : ''}">Học liệu</a>
-        <a href="#/bang-xep-hang" class="nav-link ${activePath === '/bang-xep-hang' ? 'active' : ''}">🏆 Xếp hạng</a>
+      <div class="sb-group-title">Điều hướng chính</div>
+      <nav class="sb-nav">
+        <a href="#/" class="sb-link ${activePath === '/' ? 'active' : ''}">🏠 Đài điều khiển</a>
+        <a href="#/bang-xep-hang" class="sb-link ${activePath === '/bang-xep-hang' ? 'active' : ''}">🏆 Bảng xếp hạng</a>
+        <a href="#/thamgia" class="sb-link ${activePath === '/thamgia' ? 'active' : ''}">🎮 Học sinh nhập PIN</a>
+        <a href="#/teaching-materials" class="sb-link ${activePath === '/teaching-materials' ? 'active' : ''}">📚 Kho học liệu</a>
       </nav>
 
-      <div class="nav-actions">
-        <button class="btn btn-outline btn-sm" id="mute-toggle-btn" title="Bật/Tắt âm thanh hiệu ứng">
-          ${isMuted ? '🔇' : '🔊'}
-        </button>
-        <button class="btn btn-accent btn-sm hide-sm" id="nav-join-btn">🎮 Tham gia</button>
-        <button class="btn btn-primary btn-sm" id="nav-login-btn">
-          ${teacherSession.loggedIn ? `👩‍🏫 ${escapeHtml(teacherSession.name)}` : 'Đăng nhập'}
-        </button>
-        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">☰</button>
+      <div class="sb-group-title">Trò chơi trên lớp</div>
+      <nav class="sb-nav">
+        ${gameQuickLinks
+          .map(
+            (t) =>
+              `<a href="#${t.route}" class="sb-link ${activePath === t.route ? 'active' : ''}">${t.icon} ${escapeHtml(t.title)}</a>`
+          )
+          .join('')}
+      </nav>
+
+      <div class="sb-group-title">AI &amp; Tiện ích</div>
+      <nav class="sb-nav">
+        ${utilityQuickLinks
+          .slice(0, 5)
+          .map(
+            (t) =>
+              `<a href="#${t.route}" class="sb-link ${activePath === t.route ? 'active' : ''}">${t.icon} ${escapeHtml(t.title)}</a>`
+          )
+          .join('')}
+      </nav>
+    </div>
+
+    <div class="sb-footer-card">
+      <div style="min-width:0;">
+        <div style="font-size:0.84rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+          👩‍🏫 ${escapeHtml(teacherSession.name)}
+        </div>
+        <div style="font-size:0.72rem;color:#94a3b8;">Sẵn sàng giảng dạy</div>
       </div>
+      <button class="btn btn-dark-ghost btn-sm" id="sb-mute-btn" title="Âm thanh">${isMuted ? '🔇' : '🔊'}</button>
     </div>
   `;
 
-  navbar.querySelector('#nav-join-btn').addEventListener('click', () => navigate('/thamgia'));
-  navbar.querySelector('#mute-toggle-btn').addEventListener('click', () => {
+  sidebar.querySelectorAll('.sb-link, .brand').forEach((el) => {
+    el.addEventListener('click', () => closeMobileSidebar());
+  });
+
+  sidebar.querySelector('#sb-mute-btn').addEventListener('click', () => {
     setMuted(!isMuted);
-    renderNavbar(getRouteFromHash());
+    renderChrome(getRouteFromHash());
     showToast(isMuted ? 'Đã tắt âm thanh hiệu ứng' : 'Đã bật âm thanh hiệu ứng');
   });
+}
+
+function renderTopbar(activePath) {
+  const navbar = document.getElementById('navbar');
+  const activeTool = TOOLS_CATALOG.find((t) => t.route === activePath);
+  const titleText = activeTool
+    ? `${activeTool.icon} ${activeTool.title}`
+    : activePath === '/bang-xep-hang'
+      ? '🏆 Bảng Điểm & Xếp Hạng Lớp Học'
+      : '⚡ Bảng Điều Khiển Lớp Học';
+
+  navbar.innerHTML = `
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu">☰</button>
+      <div class="topbar-status">
+        <span class="live-dot"></span>
+        <span>${escapeHtml(titleText)}</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="pin-chip hide-sm" id="top-pin-btn">PIN: 682026</button>
+      <button class="btn btn-accent btn-sm hide-sm" id="nav-join-btn">🎮 Tham gia</button>
+      <button class="btn btn-primary btn-sm" id="nav-login-btn">
+        ${teacherSession.loggedIn ? `👩‍🏫 ${escapeHtml(teacherSession.name)}` : 'Đăng nhập'}
+      </button>
+    </div>
+  `;
 
   navbar.querySelector('#mobile-menu-btn').addEventListener('click', () => {
-    navbar.querySelector('#nav-links').classList.toggle('open');
+    document.getElementById('sidebar')?.classList.toggle('open');
+    document.getElementById('sidebar-overlay')?.classList.toggle('open');
   });
 
-  navbar.querySelectorAll('.nav-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      navbar.querySelector('#nav-links').classList.remove('open');
-    });
+  navbar.querySelector('#nav-join-btn').addEventListener('click', () => navigate('/thamgia'));
+  navbar.querySelector('#top-pin-btn').addEventListener('click', () => {
+    navigator.clipboard?.writeText('682026');
+    showToast('Đã sao chép mã PIN phòng học: 682026', 'success');
   });
 
   navbar.querySelector('#nav-login-btn').addEventListener('click', () => {
@@ -133,14 +195,14 @@ function renderNavbar(activePath) {
           teacherSession = { name, loggedIn: true };
           saveStorage('cgh_teacher_user', teacherSession);
           document.getElementById('modal-close-btn')?.click();
-          renderNavbar(getRouteFromHash());
+          renderChrome(getRouteFromHash());
           showToast(`Xin chào ${name}!`, 'success');
         });
         root.querySelector('#logout-btn')?.addEventListener('click', () => {
           teacherSession = { name: 'Cô giáo Hương', loggedIn: false };
           saveStorage('cgh_teacher_user', teacherSession);
           document.getElementById('modal-close-btn')?.click();
-          renderNavbar(getRouteFromHash());
+          renderChrome(getRouteFromHash());
           showToast('Đã đăng xuất');
         });
       }
@@ -148,48 +210,16 @@ function renderNavbar(activePath) {
   });
 }
 
+function renderChrome(activePath) {
+  renderSidebar(activePath);
+  renderTopbar(activePath);
+}
+
 function renderFooter() {
   const footer = document.getElementById('footer');
   footer.innerHTML = `
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>🌿 ${escapeHtml(BRAND.name)}</h4>
-          <p style="font-size:0.88rem;line-height:1.6;margin:0 0 10px;">
-            Nền tảng dạy học tích cực: trò chơi lớp học, trợ lý AI soạn giáo án &amp; SKKN và tiện ích quản lý lớp học thông minh.
-          </p>
-          <div style="font-size:0.84rem;color:#94a3b8;">
-            Chủ sở hữu: ${escapeHtml(BRAND.owner)} • Email: ${escapeHtml(BRAND.email)}
-          </div>
-        </div>
-
-        <div>
-          <h4>Trò chơi nổi bật</h4>
-          <ul>
-            <li><a href="#/wheel-quiz">Vòng Quay - Đua Vịt</a></li>
-            <li><a href="#/tug-of-war-game">Kéo Co Kiến Thức</a></li>
-            <li><a href="#/flip-puzzle-game">Lật Mảnh Ghép</a></li>
-            <li><a href="#/flashcard">Thẻ Lật Flashcard</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Công cụ &amp; Tiện ích</h4>
-          <ul>
-            <li><a href="#/ai-tools">Trợ lý AI Giáo Viên</a></li>
-            <li><a href="#/class-timer">Đồng Hồ Đếm Ngược</a></li>
-            <li><a href="#/noise-tracker">Rồng Ngủ - Tiếng Ồn</a></li>
-            <li><a href="#/thamgia">Học Sinh Tham Gia</a></li>
-            <li><a href="#/bang-xep-hang">🏆 Bảng Xếp Hạng</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© ${new Date().getFullYear()} ${escapeHtml(BRAND.name)} — Nền tảng Giáo viên Đổi mới.</span>
-        <span>Thiết kế tối ưu cho lớp học tương tác tại Việt Nam 🇻🇳</span>
-      </div>
-    </div>
+    <span>⚡ ${escapeHtml(BRAND.name)} — Classroom Studio • 18 công cụ dạy học tương tác &amp; AI</span>
+    <span>Chạy trực tiếp trên trình duyệt • Bảng điểm lưu tự động</span>
   `;
 }
 
@@ -199,7 +229,7 @@ function renderRoute() {
     currentCleanup = null;
   }
   const path = getRouteFromHash();
-  renderNavbar(path);
+  renderChrome(path);
   const main = document.getElementById('main-content');
   const handler = ROUTES[path] || renderHomePage;
   const maybeCleanup = handler(main, navigate);
@@ -210,17 +240,7 @@ function renderRoute() {
 
 window.addEventListener('hashchange', renderRoute);
 window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('sidebar-overlay')?.addEventListener('click', closeMobileSidebar);
   renderFooter();
   renderRoute();
-
-  const scrollBtn = document.createElement('button');
-  scrollBtn.className = 'scroll-top-btn';
-  scrollBtn.setAttribute('aria-label', 'Lên đầu trang');
-  scrollBtn.textContent = '⬆️';
-  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  document.body.appendChild(scrollBtn);
-
-  window.addEventListener('scroll', () => {
-    scrollBtn.classList.toggle('visible', window.scrollY > 320);
-  });
 });
