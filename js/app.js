@@ -63,9 +63,9 @@ function getRouteFromHash() {
 function renderNavbar(activePath) {
   const navbar = document.getElementById('navbar');
   navbar.innerHTML = `
-    <div class="container navbar-inner">
+    <div class="navbar-pill">
       <a href="#/" class="brand" id="nav-brand">
-        <div class="brand-logo">🎓</div>
+        <div class="brand-logo">🌿</div>
         <div class="brand-text">
           <span>${escapeHtml(BRAND.name)}</span>
           <span class="brand-sub">${escapeHtml(BRAND.shortTag)}</span>
@@ -154,7 +154,7 @@ function renderFooter() {
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>🎓 ${escapeHtml(BRAND.name)}</h4>
+          <h4>🌿 ${escapeHtml(BRAND.name)}</h4>
           <p style="font-size:0.88rem;line-height:1.6;margin:0 0 10px;">
             Nền tảng dạy học tích cực: trò chơi lớp học, trợ lý AI soạn giáo án &amp; SKKN và tiện ích quản lý lớp học thông minh.
           </p>
