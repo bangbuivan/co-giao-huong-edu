@@ -11,9 +11,10 @@ export function renderHomePage(container, navigate) {
 
   container.innerHTML = `
     <section class="hero">
+      <div class="hero-bg-grid"></div>
       <div class="container hero-grid">
         <div>
-          <div class="hero-badge">✨ Nền tảng Dạy học Tích cực • ${escapeHtml(BRAND.name)}</div>
+          <div class="hero-badge"><span class="live-dot"></span> Nền tảng Dạy học Tích cực • ${escapeHtml(BRAND.name)}</div>
           <h1>${escapeHtml(BRAND.name)}</h1>
           <div class="hero-subtitle">${escapeHtml(BRAND.tagline)}</div>
           <p class="hero-desc">${escapeHtml(BRAND.description)}</p>
@@ -25,7 +26,7 @@ export function renderHomePage(container, navigate) {
           <div class="hero-stats">
             <div class="hero-stat"><strong>18+</strong><span>Trò chơi &amp; Công cụ</span></div>
             <div class="hero-stat"><strong>AI</strong><span>Soạn SKKN &amp; Đề thi</span></div>
-            <div class="hero-stat"><strong>PIN</strong><span>Học sinh vào ngay</span></div>
+            <div class="hero-stat"><strong>🏆</strong><span>Bảng điểm trực tiếp</span></div>
             <div class="hero-stat"><strong>100%</strong><span>Chạy ngay trên web</span></div>
           </div>
         </div>
@@ -57,24 +58,51 @@ export function renderHomePage(container, navigate) {
               <div class="mini-launch-tag">SKKN &amp; Tạo đề thi →</div>
             </button>
           </div>
+          <div class="showcase-footer-pill">
+            <span>🏆 Tích hợp Bảng điểm &amp; Xếp hạng từng trò chơi</span>
+            <a href="#/bang-xep-hang" style="color:#fde047;text-decoration:underline;">Xem ngay →</a>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section" id="catalog-section">
       <div class="container">
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon">⚡</div>
+            <div>
+              <h4>Mở lớp trong 3 giây</h4>
+              <p>Chạy trực tiếp trên trình duyệt, không cần cài đặt hay cấu hình phức tạp.</p>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🏆</div>
+            <div>
+              <h4>Bảng điểm &amp; Xếp hạng</h4>
+              <p>Tự động cộng điểm theo từng trò chơi, xuất file CSV tổng kết cuối tiết.</p>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🤖</div>
+            <div>
+              <h4>Trợ lý AI &amp; Học liệu</h4>
+              <p>Hỗ trợ soạn SKKN, tạo đề 7991, nhận xét học bạ VnEdu và xuất Word.</p>
+            </div>
+          </div>
+        </div>
+
         <div class="section-header">
-          <h2>Các Công Cụ Dạy Học</h2>
-          <p>Khám phá hệ sinh thái trò chơi tương tác, công cụ AI và tiện ích quản lý lớp học của ${escapeHtml(BRAND.name)}</p>
+          <h2>Hệ Sinh Thái Công Cụ Dạy Học</h2>
+          <p>Khám phá 18 trò chơi tương tác, công cụ AI và tiện ích quản lý lớp học của ${escapeHtml(BRAND.name)}</p>
         </div>
 
         <div class="filter-bar">
           <div class="filter-tabs" id="category-tabs">
-            <button class="filter-tab active" data-cat="all">Tất cả (${TOOLS_CATALOG.length})</button>
-            <button class="filter-tab" data-cat="live">🔥 Chơi &amp; Chạy thật (${TOOLS_CATALOG.filter(t => t.live).length})</button>
-            <button class="filter-tab" data-cat="games">🎮 Trò chơi</button>
-            <button class="filter-tab" data-cat="ai">🤖 Công cụ AI</button>
-            <button class="filter-tab" data-cat="utilities">⏱️ Tiện ích lớp học</button>
+            <button class="filter-tab active" data-cat="all">✨ Tất cả (${TOOLS_CATALOG.length})</button>
+            <button class="filter-tab" data-cat="games">🎮 Trò chơi (${TOOLS_CATALOG.filter(t => t.category === 'games').length})</button>
+            <button class="filter-tab" data-cat="ai">🤖 Công cụ AI (${TOOLS_CATALOG.filter(t => t.category === 'ai').length})</button>
+            <button class="filter-tab" data-cat="utilities">⏱️ Tiện ích lớp học (${TOOLS_CATALOG.filter(t => t.category === 'utilities').length})</button>
           </div>
           <div class="search-box">
             <input type="search" id="tool-search" placeholder="Tìm trò chơi, công cụ AI..." aria-label="Tìm công cụ">

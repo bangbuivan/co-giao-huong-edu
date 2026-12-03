@@ -212,4 +212,15 @@ window.addEventListener('hashchange', renderRoute);
 window.addEventListener('DOMContentLoaded', () => {
   renderFooter();
   renderRoute();
+
+  const scrollBtn = document.createElement('button');
+  scrollBtn.className = 'scroll-top-btn';
+  scrollBtn.setAttribute('aria-label', 'Lên đầu trang');
+  scrollBtn.textContent = '⬆️';
+  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(scrollBtn);
+
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('visible', window.scrollY > 320);
+  });
 });
