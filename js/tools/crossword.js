@@ -1,4 +1,5 @@
-import { escapeHtml, launchConfetti, playCorrect, playFanfare, playWrong, showToast } from '../utils.js';
+import { addLeaderboardScore, mountLeaderboardPanel } from '../leaderboard.js';
+import { escapeHtml, launchConfetti, loadStorage, playCorrect, playFanfare, playWrong, showToast } from '../utils.js';
 
 /**
  * Interactive Crossword & Secret Vertical Keyword game (/crossword-puzzle).
@@ -49,8 +50,12 @@ export function renderCrosswordPage(container, navigate) {
   let secretSolved = false;
   const maxLeft = Math.max(...crosswordRows.map((r) => r.keyCol));
 
+  container.innerHTML = `<div id="cw-stage"></div><div class="container" id="cw-lb-mount"></div>`;
+  const stage = container.querySelector('#cw-stage');
+  const cleanupLb = mountLeaderboardPanel(container.querySelector('#cw-lb-mount'), 'crossword');
+
   function render() {
-    container.innerHTML = `
+    stage.innerHTML = `
       <div class="workspace-header">
         <div class="container workspace-header-inner">
           <div class="workspace-title">
@@ -153,7 +158,9 @@ export function renderCrosswordPage(container, navigate) {
       if (val === crosswordRows[selectedRow].word) {
         solved.add(selectedRow);
         playCorrect();
-        showToast(`Chính xác hàng số ${selectedRow + 1}!`, 'success');
+        const player = loadStorage('cgh_player_crossword', 'Học sinh 1');
+        addLeaderboardScore('crossword', player, 15);
+        showToast(`Chính xác hàng số ${selectedRow + 1}! (+15đ cho ${player})`, 'success');
         if (selectedRow + 1 < crosswordRows.length) selectedRow++;
         if (solved.size === crosswordRows.length) {
           secretSolved = true;
@@ -186,7 +193,9 @@ export function renderCrosswordPage(container, navigate) {
         secretSolved = true;
         playFanfare();
         launchConfetti();
-        showToast('Tuyệt vời! Giải đúng từ khóa TRI THỨC!', 'success');
+        const player = loadStorage('cgh_player_crossword', 'Học sinh 1');
+        addLeaderboardScore('crossword', player, 40);
+        showToast(`Tuyệt vời ${player}! Giải đúng từ khóa TRI THỨC (+40đ)!`, 'success');
         render();
       } else {
         playWrong();
@@ -203,4 +212,5 @@ export function renderCrosswordPage(container, navigate) {
   }
 
   render();
+  return cleanupLb;
 }

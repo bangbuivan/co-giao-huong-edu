@@ -1,4 +1,5 @@
-import { escapeHtml, openModal, playCorrect, showToast } from '../utils.js';
+import { addLeaderboardScore, mountLeaderboardPanel } from '../leaderboard.js';
+import { escapeHtml, loadStorage, openModal, playCorrect, showToast } from '../utils.js';
 
 /**
  * Interactive Image Hotspots tool (/interactive-image).
@@ -15,8 +16,12 @@ export function renderInteractiveImagePage(container, navigate) {
   ];
   let visited = new Set();
 
+  container.innerHTML = `<div id="ii-view"></div><div class="container" id="ii-lb-mount"></div>`;
+  const stage = container.querySelector('#ii-view');
+  const cleanupLb = mountLeaderboardPanel(container.querySelector('#ii-lb-mount'), 'interactive-image');
+
   function render() {
-    container.innerHTML = `
+    stage.innerHTML = `
       <div class="workspace-header">
         <div class="container workspace-header-inner">
           <div class="workspace-title">
@@ -121,8 +126,13 @@ export function renderInteractiveImagePage(container, navigate) {
         e.stopPropagation();
         const idx = Number(btn.dataset.idx);
         const p = pins[idx];
+        const firstVisit = !visited.has(idx);
         visited.add(idx);
         playCorrect();
+        if (firstVisit) {
+          const player = loadStorage('cgh_player_interactive-image', 'Học sinh 1');
+          addLeaderboardScore('interactive-image', player, 5);
+        }
         openModal(`📍 Điểm ${idx + 1}: ${p.title}`, `<p style="font-size:1.05rem;margin-top:0;">${escapeHtml(p.info)}</p>`);
         render();
       });
@@ -175,4 +185,5 @@ export function renderInteractiveImagePage(container, navigate) {
   }
 
   render();
+  return cleanupLb;
 }

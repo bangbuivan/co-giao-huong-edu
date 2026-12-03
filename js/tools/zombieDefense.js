@@ -1,5 +1,6 @@
 import { DEFAULT_TUG_QUESTIONS } from '../data.js';
-import { escapeHtml, launchConfetti, playCorrect, playFanfare, playWrong, showToast } from '../utils.js';
+import { addLeaderboardScore, mountLeaderboardPanel } from '../leaderboard.js';
+import { escapeHtml, launchConfetti, loadStorage, playCorrect, playFanfare, playWrong, showToast } from '../utils.js';
 
 /**
  * Dual classroom arcade page (/zombie-defense):
@@ -24,6 +25,10 @@ export function renderZombieDefensePage(container, navigate) {
   ];
   let shuffledTrain = [...trainOrderTarget].sort(() => Math.random() - 0.5);
   let selectedTrain = [];
+
+  container.innerHTML = `<div id="zd-stage"></div><div class="container" id="zd-lb-mount"></div>`;
+  const stage = container.querySelector('#zd-stage');
+  const cleanupLb = mountLeaderboardPanel(container.querySelector('#zd-lb-mount'), 'zombie-defense');
 
   function stopLoop() {
     if (timerId) {
@@ -56,7 +61,7 @@ export function renderZombieDefensePage(container, navigate) {
     const q = DEFAULT_TUG_QUESTIONS[qIdx % DEFAULT_TUG_QUESTIONS.length];
     const zombieFinished = gateHp <= 0 || qIdx >= DEFAULT_TUG_QUESTIONS.length;
 
-    container.innerHTML = `
+    stage.innerHTML = `
       <div class="workspace-header">
         <div class="container workspace-header-inner">
           <div class="workspace-title">
@@ -194,7 +199,9 @@ export function renderZombieDefensePage(container, navigate) {
           score += 25;
           zombieDist = Math.min(88, zombieDist + 22);
           playCorrect();
-          showToast('💥 Đẩy lùi Zombie thành công! +25 điểm', 'success');
+          const player = loadStorage('cgh_player_zombie-defense', 'Học sinh 1');
+          addLeaderboardScore('zombie-defense', player, 25);
+          showToast(`💥 Đẩy lùi Zombie! +25đ cho ${player}`, 'success');
         } else {
           btn.classList.add('wrong');
           zombieDist -= 18;
@@ -239,7 +246,9 @@ export function renderZombieDefensePage(container, navigate) {
         score += 50;
         playFanfare();
         launchConfetti();
-        showToast('🚂 Chính xác tuyệt đối! Đoàn tàu tri thức khởi hành!', 'success');
+        const player = loadStorage('cgh_player_zombie-defense', 'Học sinh 1');
+        addLeaderboardScore('zombie-defense', player, 50);
+        showToast(`🚂 Chính xác! Đoàn tàu khởi hành (+50đ cho ${player})!`, 'success');
       } else {
         playWrong();
         showToast('Thứ tự các toa chưa đúng: Khởi động → Hình thành → Luyện tập → Vận dụng.', 'warning');
@@ -249,5 +258,8 @@ export function renderZombieDefensePage(container, navigate) {
 
   render();
   startZombieWalk();
-  return () => stopLoop();
+  return () => {
+    stopLoop();
+    cleanupLb();
+  };
 }

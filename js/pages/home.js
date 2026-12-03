@@ -92,6 +92,7 @@ export function renderHomePage(container, navigate) {
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-lg hero-cta-white" id="strip-materials-btn">📚 Kho học liệu mẫu</button>
+            <button class="btn btn-lg btn-glass" id="strip-lb-btn">🏆 Bảng xếp hạng</button>
           </div>
         </div>
       </div>
@@ -181,6 +182,7 @@ export function renderHomePage(container, navigate) {
   });
   container.querySelector('#hero-join-btn').addEventListener('click', () => navigate('/thamgia'));
   container.querySelector('#strip-materials-btn').addEventListener('click', () => navigate('/teaching-materials'));
+  container.querySelector('#strip-lb-btn').addEventListener('click', () => navigate('/bang-xep-hang'));
 
   container.querySelector('#hero-qr-btn').addEventListener('click', () => {
     const joinUrl = `${window.location.origin}${window.location.pathname}#/thamgia`;

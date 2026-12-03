@@ -1,4 +1,5 @@
 import { DEFAULT_STUDENTS, DEFAULT_TUG_QUESTIONS } from '../data.js';
+import { addLeaderboardScore, mountLeaderboardPanel } from '../leaderboard.js';
 import {
   escapeHtml,
   launchConfetti,
@@ -86,6 +87,7 @@ export function renderWheelQuizPage(container, navigate) {
         </div>
       </div>
     </div>
+    <div class="container" id="wq-lb-mount"></div>
   `;
 
   const canvas = container.querySelector('#wheel-canvas');
@@ -207,7 +209,8 @@ export function renderWheelQuizPage(container, navigate) {
               if (idx === q.answer) {
                 btn.classList.add('correct');
                 playCorrect();
-                showToast(`Tuyệt vời! ${name} đã trả lời đúng!`, 'success');
+                addLeaderboardScore('wheel-quiz', name, 10);
+                showToast(`Tuyệt vời! ${name} đã trả lời đúng! (+10đ)`, 'success');
               } else {
                 btn.classList.add('wrong');
                 root.querySelector(`.quiz-opt[data-idx="${q.answer}"]`)?.classList.add('correct');
@@ -219,7 +222,8 @@ export function renderWheelQuizPage(container, navigate) {
         }
       );
     } else {
-      showToast(`Đã chọn học sinh: ${name}`, 'success');
+      addLeaderboardScore('wheel-quiz', name, 5);
+      showToast(`Đã chọn học sinh: ${name} (+5đ)`, 'success');
     }
   }
 
@@ -325,4 +329,6 @@ export function renderWheelQuizPage(container, navigate) {
       }
     }, 110);
   });
+
+  return mountLeaderboardPanel(container.querySelector('#wq-lb-mount'), 'wheel-quiz');
 }

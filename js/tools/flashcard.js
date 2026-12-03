@@ -1,4 +1,5 @@
 import { DEFAULT_FLASHCARD_DECKS } from '../data.js';
+import { addLeaderboardScore, mountLeaderboardPanel } from '../leaderboard.js';
 import { escapeHtml, loadStorage, playCorrect, saveStorage, showToast } from '../utils.js';
 
 /**
@@ -11,11 +12,15 @@ export function renderFlashcardPage(container, navigate) {
   let flipped = false;
   let mastered = new Set();
 
+  container.innerHTML = `<div id="fc-stage"></div><div class="container" id="fc-lb-mount"></div>`;
+  const stage = container.querySelector('#fc-stage');
+  const cleanupLb = mountLeaderboardPanel(container.querySelector('#fc-lb-mount'), 'flashcard');
+
   function render() {
     const deck = decks[deckIdx];
     const card = deck.cards[cardIdx] || { front: 'Trống', back: 'Thêm thẻ mới' };
 
-    container.innerHTML = `
+    stage.innerHTML = `
       <div class="workspace-header">
         <div class="container workspace-header-inner">
           <div class="workspace-title">
@@ -109,7 +114,9 @@ export function renderFlashcardPage(container, navigate) {
     container.querySelector('#fc-master').addEventListener('click', () => {
       mastered.add(`${deckIdx}-${cardIdx}`);
       playCorrect();
-      showToast('Đã đánh dấu thuộc thẻ này!', 'success');
+      const player = loadStorage('cgh_player_flashcard', 'Học sinh 1');
+      addLeaderboardScore('flashcard', player, 10);
+      showToast(`Đã thuộc thẻ! +10đ cho ${player}`, 'success');
       cardIdx = (cardIdx + 1) % deck.cards.length;
       flipped = false;
       render();
@@ -136,4 +143,5 @@ export function renderFlashcardPage(container, navigate) {
   }
 
   render();
+  return cleanupLb;
 }

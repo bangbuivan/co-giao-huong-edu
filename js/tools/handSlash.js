@@ -1,5 +1,6 @@
 import { DEFAULT_TUG_QUESTIONS } from '../data.js';
-import { escapeHtml, launchConfetti, playCorrect, playFanfare, playWrong, showToast } from '../utils.js';
+import { addLeaderboardScore, mountLeaderboardPanel } from '../leaderboard.js';
+import { escapeHtml, launchConfetti, loadStorage, playCorrect, playFanfare, playWrong, showToast } from '../utils.js';
 
 const FRUITS = ['🍎', '🍊', '🍉', '🍇'];
 
@@ -18,6 +19,10 @@ export function renderHandSlashPage(container, navigate) {
   let particles = [];
   let pointerDown = false;
   let roundLocked = false;
+
+  container.innerHTML = `<div id="hs-stage"></div><div class="container" id="hs-lb-mount"></div>`;
+  const stage = container.querySelector('#hs-stage');
+  const cleanupLb = mountLeaderboardPanel(container.querySelector('#hs-lb-mount'), 'hand-slash');
 
   function spawnTargets() {
     const q = DEFAULT_TUG_QUESTIONS[qIdx % DEFAULT_TUG_QUESTIONS.length];
@@ -38,13 +43,14 @@ export function renderHandSlashPage(container, navigate) {
   function cleanup() {
     running = false;
     if (rafId) cancelAnimationFrame(rafId);
+    cleanupLb();
   }
 
   function render() {
     const q = DEFAULT_TUG_QUESTIONS[qIdx % DEFAULT_TUG_QUESTIONS.length];
     const finished = lives <= 0 || qIdx >= DEFAULT_TUG_QUESTIONS.length;
 
-    container.innerHTML = `
+    stage.innerHTML = `
       <div class="workspace-header">
         <div class="container workspace-header-inner">
           <div class="workspace-title">
@@ -148,7 +154,9 @@ export function renderHandSlashPage(container, navigate) {
           if (t.idx === q.answer) {
             score += 20;
             playCorrect();
-            showToast(`Chém trúng ${String.fromCharCode(65 + t.idx)}! +20 điểm 🍉`, 'success');
+            const player = loadStorage('cgh_player_hand-slash', 'Học sinh 1');
+            addLeaderboardScore('hand-slash', player, 20);
+            showToast(`Chém trúng ${String.fromCharCode(65 + t.idx)}! +20đ cho ${player} 🍉`, 'success');
           } else {
             lives--;
             playWrong();

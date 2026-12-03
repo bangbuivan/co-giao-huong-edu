@@ -1,5 +1,6 @@
 import { DEFAULT_PUZZLE_SETS } from '../data.js';
-import { escapeHtml, launchConfetti, openModal, playCorrect, playFanfare, playWrong, showToast } from '../utils.js';
+import { addLeaderboardScore, mountLeaderboardPanel } from '../leaderboard.js';
+import { escapeHtml, launchConfetti, loadStorage, openModal, playCorrect, playFanfare, playWrong, showToast } from '../utils.js';
 
 /**
  * Flip Puzzle secret keyword classroom game (/flip-puzzle-game).
@@ -9,11 +10,15 @@ export function renderFlipPuzzlePage(container, navigate) {
   let openedTiles = new Set();
   let secretRevealed = false;
 
+  container.innerHTML = `<div id="fp-stage"></div><div class="container" id="fp-lb-mount"></div>`;
+  const stage = container.querySelector('#fp-stage');
+  const cleanupLb = mountLeaderboardPanel(container.querySelector('#fp-lb-mount'), 'flip-puzzle');
+
   function render() {
     const puzzle = DEFAULT_PUZZLE_SETS[setIdx];
     const allOpened = openedTiles.size === puzzle.questions.length;
 
-    container.innerHTML = `
+    stage.innerHTML = `
       <div class="workspace-header">
         <div class="container workspace-header-inner">
           <div class="workspace-title">
@@ -127,6 +132,9 @@ export function renderFlipPuzzlePage(container, navigate) {
             root.querySelector('#fp-open-tile').addEventListener('click', () => {
               openedTiles.add(idx);
               playCorrect();
+              const player = loadStorage('cgh_player_flip-puzzle', 'Học sinh 1');
+              addLeaderboardScore('flip-puzzle', player, 10);
+              showToast(`Mở mảnh ${idx + 1}! +10đ cho ${player}`, 'success');
               document.getElementById('modal-close-btn')?.click();
               render();
             });
@@ -142,7 +150,9 @@ export function renderFlipPuzzlePage(container, navigate) {
         secretRevealed = true;
         playFanfare();
         launchConfetti();
-        showToast('Chúc mừng! Đã giải đúng từ khóa bí mật!', 'success');
+        const player = loadStorage('cgh_player_flip-puzzle', 'Học sinh 1');
+        addLeaderboardScore('flip-puzzle', player, 30);
+        showToast(`Chúc mừng ${player}! Giải đúng từ khóa bí mật (+30đ)!`, 'success');
         render();
       } else {
         playWrong();
@@ -158,4 +168,5 @@ export function renderFlipPuzzlePage(container, navigate) {
   }
 
   render();
+  return cleanupLb;
 }

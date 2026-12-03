@@ -1,4 +1,5 @@
 import { DEFAULT_TUG_QUESTIONS } from '../data.js';
+import { addLeaderboardScore, mountLeaderboardPanel } from '../leaderboard.js';
 import { escapeHtml, launchConfetti, playCorrect, playFanfare, playWrong, showToast } from '../utils.js';
 
 /**
@@ -137,6 +138,7 @@ export function renderStudentJoinPage(container, navigate) {
               render();
             } else {
               state.step = 'result';
+              addLeaderboardScore('student-join', state.nickname, state.score, 'best');
               playFanfare();
               launchConfetti();
               render();
@@ -187,8 +189,13 @@ export function renderStudentJoinPage(container, navigate) {
           </div>
           <button class="btn btn-primary" id="replay-join-btn">🔄 Chơi lại</button>
         </div>
+        <div id="sj-lb-mount"></div>
       </div>
     `;
+
+    mountLeaderboardPanel(container.querySelector('#sj-lb-mount'), 'student-join', {
+      title: '🏆 Bảng Xếp Hạng Phòng Thi Đấu (Lưu lâu dài)'
+    });
 
     container.querySelector('#res-home-btn').addEventListener('click', () => navigate('/'));
     container.querySelector('#replay-join-btn').addEventListener('click', () => {

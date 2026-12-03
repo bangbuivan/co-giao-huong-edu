@@ -1,4 +1,5 @@
 import { DEFAULT_TUG_QUESTIONS } from '../data.js';
+import { addLeaderboardScore, mountLeaderboardPanel } from '../leaderboard.js';
 import {
   escapeHtml,
   launchConfetti,
@@ -22,11 +23,15 @@ export function renderTugOfWarPage(container, navigate) {
   let activeTeam = 'blue'; // alternating turn
   let locked = false;
 
+  container.innerHTML = `<div id="tug-stage"></div><div class="container" id="tug-lb-mount"></div>`;
+  const stage = container.querySelector('#tug-stage');
+  const cleanupLb = mountLeaderboardPanel(container.querySelector('#tug-lb-mount'), 'tug-of-war');
+
   function render() {
     const q = questions[qIndex % questions.length];
     const gameOver = Math.abs(ropeOffset) >= 4 || qIndex >= questions.length;
 
-    container.innerHTML = `
+    stage.innerHTML = `
       <div class="workspace-header">
         <div class="container workspace-header-inner">
           <div class="workspace-title">
@@ -157,10 +162,12 @@ export function renderTugOfWarPage(container, navigate) {
           if (activeTeam === 'blue') {
             blueScore += 10;
             ropeOffset -= 1;
+            addLeaderboardScore('tug-of-war', '🔵 Đội Xanh', 10);
             showToast('🔵 Đội Xanh kéo dây thành công! +10đ', 'success');
           } else {
             redScore += 10;
             ropeOffset += 1;
+            addLeaderboardScore('tug-of-war', '🔴 Đội Đỏ', 10);
             showToast('🔴 Đội Đỏ kéo dây thành công! +10đ', 'success');
           }
         } else {
@@ -222,4 +229,5 @@ export function renderTugOfWarPage(container, navigate) {
   }
 
   render();
+  return cleanupLb;
 }

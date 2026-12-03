@@ -2,6 +2,7 @@ import { BRAND } from './data.js';
 import { renderHomePage } from './pages/home.js';
 import { renderStudentJoinPage } from './pages/studentJoin.js';
 import { renderMaterialsPage } from './pages/materials.js';
+import { renderLeaderboardPage } from './pages/leaderboardPage.js';
 import { renderWheelQuizPage } from './tools/wheelQuiz.js';
 import { renderTugOfWarPage } from './tools/tugOfWar.js';
 import { renderFlipPuzzlePage } from './tools/flipPuzzle.js';
@@ -26,6 +27,7 @@ const ROUTES = {
   '/': renderHomePage,
   '/thamgia': renderStudentJoinPage,
   '/teaching-materials': renderMaterialsPage,
+  '/bang-xep-hang': renderLeaderboardPage,
   '/wheel-quiz': renderWheelQuizPage,
   '/tug-of-war-game': renderTugOfWarPage,
   '/flip-puzzle-game': renderFlipPuzzlePage,
@@ -76,6 +78,7 @@ function renderNavbar(activePath) {
         <a href="#/tug-of-war-game" class="nav-link ${activePath === '/tug-of-war-game' ? 'active' : ''}">Kéo co</a>
         <a href="#/ai-tools" class="nav-link ${activePath === '/ai-tools' ? 'active' : ''}">Công cụ AI</a>
         <a href="#/teaching-materials" class="nav-link ${activePath === '/teaching-materials' ? 'active' : ''}">Học liệu</a>
+        <a href="#/bang-xep-hang" class="nav-link ${activePath === '/bang-xep-hang' ? 'active' : ''}">🏆 Xếp hạng</a>
       </nav>
 
       <div class="nav-actions">
@@ -177,6 +180,7 @@ function renderFooter() {
             <li><a href="#/class-timer">Đồng Hồ Đếm Ngược</a></li>
             <li><a href="#/noise-tracker">Rồng Ngủ - Tiếng Ồn</a></li>
             <li><a href="#/thamgia">Học Sinh Tham Gia</a></li>
+            <li><a href="#/bang-xep-hang">🏆 Bảng Xếp Hạng</a></li>
           </ul>
         </div>
       </div>

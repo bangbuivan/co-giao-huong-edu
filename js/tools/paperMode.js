@@ -1,4 +1,5 @@
 import { DEFAULT_STUDENTS, DEFAULT_TUG_QUESTIONS } from '../data.js';
+import { addLeaderboardScore, mountLeaderboardPanel } from '../leaderboard.js';
 import { escapeHtml, loadStorage, playCorrect, showToast } from '../utils.js';
 
 /**
@@ -9,6 +10,27 @@ export function renderPaperModePage(container, navigate) {
   let qIdx = 0;
   let responses = {}; // studentName -> 'A' | 'B' | 'C' | 'D'
   let showStats = false;
+  let gradedCurrent = false;
+
+  container.innerHTML = `<div id="pm-stage"></div><div class="container" id="pm-lb-mount"></div>`;
+  const stage = container.querySelector('#pm-stage');
+  const cleanupLb = mountLeaderboardPanel(container.querySelector('#pm-lb-mount'), 'paper-mode');
+
+  function gradeResponses(q) {
+    if (gradedCurrent) return;
+    gradedCurrent = true;
+    const rightLetter = String.fromCharCode(65 + q.answer);
+    let countRight = 0;
+    Object.entries(responses).forEach(([name, ans]) => {
+      if (ans === rightLetter) {
+        addLeaderboardScore('paper-mode', name, 10);
+        countRight++;
+      }
+    });
+    if (countRight > 0) {
+      showToast(`Đã cộng +10đ cho ${countRight} học sinh trả lời đúng!`, 'success');
+    }
+  }
 
   function render() {
     const q = DEFAULT_TUG_QUESTIONS[qIdx % DEFAULT_TUG_QUESTIONS.length];
@@ -18,7 +40,7 @@ export function renderPaperModePage(container, navigate) {
     });
     const totalAnswered = Object.keys(responses).length;
 
-    container.innerHTML = `
+    stage.innerHTML = `
       <div class="workspace-header">
         <div class="container workspace-header-inner">
           <div class="workspace-title">
@@ -123,12 +145,14 @@ export function renderPaperModePage(container, navigate) {
       qIdx = (qIdx - 1 + DEFAULT_TUG_QUESTIONS.length) % DEFAULT_TUG_QUESTIONS.length;
       responses = {};
       showStats = false;
+      gradedCurrent = false;
       render();
     });
     container.querySelector('#pm-next').addEventListener('click', () => {
       qIdx = (qIdx + 1) % DEFAULT_TUG_QUESTIONS.length;
       responses = {};
       showStats = false;
+      gradedCurrent = false;
       render();
     });
 
@@ -141,7 +165,10 @@ export function renderPaperModePage(container, navigate) {
 
     container.querySelector('#pm-toggle-stats').addEventListener('click', () => {
       showStats = !showStats;
-      if (showStats) playCorrect();
+      if (showStats) {
+        playCorrect();
+        gradeResponses(q);
+      }
       render();
     });
 
@@ -152,14 +179,16 @@ export function renderPaperModePage(container, navigate) {
         responses[name] = Math.random() < 0.72 ? right : letters[Math.floor(Math.random() * 4)];
       });
       showStats = true;
+      gradedCurrent = false;
       playCorrect();
-      showToast('Đã quét xong thẻ trả lời của cả lớp!', 'success');
+      gradeResponses(q);
       render();
     });
 
     container.querySelector('#pm-clear').addEventListener('click', () => {
       responses = {};
       showStats = false;
+      gradedCurrent = false;
       render();
     });
 
@@ -169,4 +198,5 @@ export function renderPaperModePage(container, navigate) {
   }
 
   render();
+  return cleanupLb;
 }

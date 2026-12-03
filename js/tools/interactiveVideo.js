@@ -1,4 +1,5 @@
-import { escapeHtml, launchConfetti, playCorrect, playFanfare, playWrong, showToast } from '../utils.js';
+import { addLeaderboardScore, mountLeaderboardPanel } from '../leaderboard.js';
+import { escapeHtml, launchConfetti, loadStorage, playCorrect, playFanfare, playWrong, showToast } from '../utils.js';
 
 /**
  * Interactive Video Lesson Tool (/interactive-video):
@@ -20,6 +21,10 @@ export function renderInteractiveVideoPage(container, navigate) {
   let timerId = null;
   let activeCheckpoint = null;
 
+  container.innerHTML = `<div id="iv-stage"></div><div class="container" id="iv-lb-mount"></div>`;
+  const stage = container.querySelector('#iv-stage');
+  const cleanupLb = mountLeaderboardPanel(container.querySelector('#iv-lb-mount'), 'interactive-video');
+
   function stopLoop() {
     playing = false;
     if (timerId) {
@@ -30,7 +35,7 @@ export function renderInteractiveVideoPage(container, navigate) {
 
   function render() {
     const pct = Math.min(100, (currentTime / duration) * 100);
-    container.innerHTML = `
+    stage.innerHTML = `
       <div class="workspace-header">
         <div class="container workspace-header-inner">
           <div class="workspace-title">
@@ -209,7 +214,9 @@ export function renderInteractiveVideoPage(container, navigate) {
             btn.classList.add('correct');
             score += 10;
             playCorrect();
-            showToast('Chính xác! Tiếp tục bài giảng (+10đ)', 'success');
+            const player = loadStorage('cgh_player_interactive-video', 'Học sinh 1');
+            addLeaderboardScore('interactive-video', player, 10);
+            showToast(`Chính xác! +10đ cho ${player}`, 'success');
           } else {
             btn.classList.add('wrong');
             container.querySelector(`#iv-opts .quiz-opt[data-i="${activeCheckpoint.answer}"]`)?.classList.add('correct');
@@ -320,5 +327,8 @@ export function renderInteractiveVideoPage(container, navigate) {
   }
 
   render();
-  return () => stopLoop();
+  return () => {
+    stopLoop();
+    cleanupLb();
+  };
 }
