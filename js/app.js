@@ -1,24 +1,24 @@
-import { BRAND, TOOLS_CATALOG } from './data.js?v=4';
-import { renderHomePage } from './pages/home.js?v=4';
-import { renderStudentJoinPage } from './pages/studentJoin.js?v=4';
-import { renderMaterialsPage } from './pages/materials.js?v=4';
-import { renderLeaderboardPage } from './pages/leaderboardPage.js?v=4';
-import { renderWheelQuizPage } from './tools/wheelQuiz.js?v=4';
-import { renderTugOfWarPage } from './tools/tugOfWar.js?v=4';
-import { renderFlipPuzzlePage } from './tools/flipPuzzle.js?v=4';
-import { renderFlashcardPage } from './tools/flashcard.js?v=4';
-import { renderClassTimerPage } from './tools/classTimer.js?v=4';
-import { renderNoiseTrackerPage } from './tools/noiseTracker.js?v=4';
-import { renderAiToolsPage } from './tools/aiTools.js?v=4';
-import { renderInteractiveVideoPage } from './tools/interactiveVideo.js?v=4';
-import { renderInteractiveImagePage } from './tools/interactiveImage.js?v=4';
-import { renderPanoramaMuseumPage } from './tools/panoramaMuseum.js?v=4';
-import { renderCrosswordPage } from './tools/crossword.js?v=4';
-import { renderHandSlashPage } from './tools/handSlash.js?v=4';
-import { renderPaperModePage } from './tools/paperMode.js?v=4';
-import { renderMindMapPage } from './tools/mindMap.js?v=4';
-import { renderZombieDefensePage } from './tools/zombieDefense.js?v=4';
-import { escapeHtml, isMuted, loadStorage, openModal, saveStorage, setMuted, showToast } from './utils.js?v=4';
+import { BRAND, TOOLS_CATALOG } from './data.js?v=5';
+import { renderHomePage } from './pages/home.js?v=5';
+import { renderStudentJoinPage } from './pages/studentJoin.js?v=5';
+import { renderMaterialsPage } from './pages/materials.js?v=5';
+import { renderLeaderboardPage } from './pages/leaderboardPage.js?v=5';
+import { renderWheelQuizPage } from './tools/wheelQuiz.js?v=5';
+import { renderTugOfWarPage } from './tools/tugOfWar.js?v=5';
+import { renderFlipPuzzlePage } from './tools/flipPuzzle.js?v=5';
+import { renderFlashcardPage } from './tools/flashcard.js?v=5';
+import { renderClassTimerPage } from './tools/classTimer.js?v=5';
+import { renderNoiseTrackerPage } from './tools/noiseTracker.js?v=5';
+import { renderAiToolsPage } from './tools/aiTools.js?v=5';
+import { renderInteractiveVideoPage } from './tools/interactiveVideo.js?v=5';
+import { renderInteractiveImagePage } from './tools/interactiveImage.js?v=5';
+import { renderPanoramaMuseumPage } from './tools/panoramaMuseum.js?v=5';
+import { renderCrosswordPage } from './tools/crossword.js?v=5';
+import { renderHandSlashPage } from './tools/handSlash.js?v=5';
+import { renderPaperModePage } from './tools/paperMode.js?v=5';
+import { renderMindMapPage } from './tools/mindMap.js?v=5';
+import { renderZombieDefensePage } from './tools/zombieDefense.js?v=5';
+import { escapeHtml, isMuted, loadStorage, openModal, saveStorage, setMuted, showToast } from './utils.js?v=5';
 
 let currentCleanup = null;
 let teacherSession = loadStorage('cgh_teacher_user', { name: 'Cô giáo Hương', loggedIn: false });
@@ -76,7 +76,7 @@ function renderSidebar(activePath) {
   sidebar.innerHTML = `
     <div>
       <a href="#/" class="brand">
-        <div class="brand-logo">⚡</div>
+        <div class="brand-logo">✨</div>
         <div class="brand-text">
           <strong>${escapeHtml(BRAND.name)}</strong>
           <span class="brand-sub">Classroom Studio</span>
@@ -115,12 +115,12 @@ function renderSidebar(activePath) {
 
     <div class="sb-footer-card">
       <div style="min-width:0;">
-        <div style="font-size:0.84rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+        <div style="font-size:0.84rem;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
           👩‍🏫 ${escapeHtml(teacherSession.name)}
         </div>
-        <div style="font-size:0.72rem;color:#94a3b8;">Sẵn sàng giảng dạy</div>
+        <div style="font-size:0.72rem;color:#64748b;">Sẵn sàng giảng dạy</div>
       </div>
-      <button class="btn btn-dark-ghost btn-sm" id="sb-mute-btn" title="Âm thanh">${isMuted ? '🔇' : '🔊'}</button>
+      <button class="btn btn-outline btn-sm" id="sb-mute-btn" title="Âm thanh">${isMuted ? '🔇' : '🔊'}</button>
     </div>
   `;
 
@@ -218,7 +218,7 @@ function renderChrome(activePath) {
 function renderFooter() {
   const footer = document.getElementById('footer');
   footer.innerHTML = `
-    <span>⚡ ${escapeHtml(BRAND.name)} — Classroom Studio • 18 công cụ dạy học tương tác &amp; AI</span>
+    <span>✨ ${escapeHtml(BRAND.name)} — Classroom Studio • 18 công cụ dạy học tương tác &amp; AI</span>
     <span>Chạy trực tiếp trên trình duyệt • Bảng điểm lưu tự động</span>
   `;
 }

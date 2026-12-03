@@ -1,9 +1,9 @@
-import { BRAND, TOOLS_CATALOG } from '../data.js?v=4';
-import { getGlobalLeaderboard } from '../leaderboard.js?v=4';
-import { escapeHtml, openModal, showToast } from '../utils.js?v=4';
+import { BRAND, TOOLS_CATALOG } from '../data.js?v=5';
+import { getGlobalLeaderboard } from '../leaderboard.js?v=5';
+import { escapeHtml, openModal, showToast } from '../utils.js?v=5';
 
 /**
- * Dark Obsidian Studio Command Center Home Page (/).
+ * Bright Daylight Pastel Classroom Studio Home Page (/).
  */
 export function renderHomePage(container, navigate) {
   let activeCategory = 'all';
@@ -16,28 +16,31 @@ export function renderHomePage(container, navigate) {
       <div class="command-deck">
         <div class="deck-hero">
           <div>
-            <div class="deck-eyebrow">⚡ CLASSROOM COMMAND CENTER • ${escapeHtml(BRAND.name.toUpperCase())}</div>
-            <h1>Điều khiển tiết học trực tiếp, trò chơi &amp; trợ lý AI</h1>
+            <div class="deck-eyebrow">✨ CLASSROOM STUDIO • ${escapeHtml(BRAND.name.toUpperCase())}</div>
+            <h1>
+              Lớp học tương tác thông minh cùng
+              <span class="deck-hero-highlight">${escapeHtml(BRAND.name)}</span>
+            </h1>
             <p>
-              Giao diện Studio tối giản, nổi bật trên máy chiếu và màn hình tương tác. Chọn nhanh công cụ ở thanh bên trái hoặc mở ngay bên dưới.
+              Không gian dạy học sáng đẹp, dịu mắt trên máy chiếu và màn hình cảm ứng. Mở ngay trò chơi, bảng điểm xếp hạng và trợ lý AI chỉ với một chạm.
             </p>
           </div>
           <div class="deck-actions">
-            <button class="btn btn-primary btn-lg" id="hero-explore-btn">⚡ Mở danh mục 18 công cụ</button>
+            <button class="btn btn-primary btn-lg" id="hero-explore-btn">🚀 Khám phá 18 công cụ</button>
             <button class="btn btn-accent btn-lg" id="hero-join-btn">🎮 Học sinh nhập PIN</button>
-            <button class="btn btn-dark-ghost btn-lg" id="hero-qr-btn">📱 Chia sẻ mã lớp</button>
+            <button class="btn btn-outline btn-lg" id="hero-qr-btn">📱 Chia sẻ mã lớp</button>
           </div>
         </div>
 
         <div class="deck-lb-widget">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <strong style="font-size:1rem;color:#fff;">🏆 Top Thi Đua Toàn Lớp</strong>
-            <button class="btn btn-dark-ghost btn-sm" id="deck-open-lb">Chi tiết →</button>
+            <strong style="font-size:1rem;color:#0f172a;">🏆 Top Thi Đua Toàn Lớp</strong>
+            <button class="btn btn-outline btn-sm" id="deck-open-lb">Chi tiết →</button>
           </div>
           <div style="display:grid;gap:8px;flex:1;align-content:start;">
             ${
               globalTop.length === 0
-                ? `<div style="padding:18px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px dashed rgba(148,163,184,0.25);color:#94a3b8;font-size:0.85rem;text-align:center;">
+                ? `<div style="padding:22px 14px;border-radius:14px;background:#f8fafc;border:1px dashed #cbd5e1;color:#64748b;font-size:0.86rem;text-align:center;">
                     Chưa có điểm nào.<br>Mở một trò chơi bất kỳ để bắt đầu tính điểm xếp hạng!
                   </div>`
                 : globalTop
@@ -46,7 +49,7 @@ export function renderHomePage(container, navigate) {
                       return `
                       <div class="deck-lb-row">
                         <span>${medal} <strong>${escapeHtml(row.name)}</strong></span>
-                        <span style="color:var(--cyan);font-weight:800;">${row.score}đ</span>
+                        <span style="color:var(--color-primary);font-weight:800;">${row.score}đ</span>
                       </div>
                     `;
                     })
@@ -61,34 +64,34 @@ export function renderHomePage(container, navigate) {
 
       <div class="quick-strip-4">
         <button class="neon-tile" data-route="/tug-of-war-game">
-          <div class="neon-tile-icon" style="background:rgba(34,211,238,0.14);">🪢</div>
+          <div class="neon-tile-icon" style="background:#e0f2fe;">🪢</div>
           <div>
             <div style="font-weight:800;font-size:0.96rem;">Kéo Co Kiến Thức</div>
-            <div style="font-size:0.78rem;color:#94a3b8;">Đội Xanh vs Đội Đỏ</div>
+            <div style="font-size:0.78rem;color:#64748b;">Đội Xanh vs Đội Đỏ</div>
           </div>
         </button>
 
         <button class="neon-tile" data-route="/wheel-quiz">
-          <div class="neon-tile-icon" style="background:rgba(251,191,36,0.14);">🎡</div>
+          <div class="neon-tile-icon" style="background:#fef3c7;">🎡</div>
           <div>
             <div style="font-weight:800;font-size:0.96rem;">Vòng Quay - Đua Vịt</div>
-            <div style="font-size:0.78rem;color:#94a3b8;">Gọi tên ngẫu nhiên</div>
+            <div style="font-size:0.78rem;color:#64748b;">Gọi tên ngẫu nhiên</div>
           </div>
         </button>
 
         <button class="neon-tile" data-route="/flip-puzzle-game">
-          <div class="neon-tile-icon" style="background:rgba(52,211,153,0.14);">🧩</div>
+          <div class="neon-tile-icon" style="background:#d1fae5;">🧩</div>
           <div>
             <div style="font-weight:800;font-size:0.96rem;">Lật Mảnh Ghép</div>
-            <div style="font-size:0.78rem;color:#94a3b8;">Đoán từ khóa bí mật</div>
+            <div style="font-size:0.78rem;color:#64748b;">Đoán từ khóa bí mật</div>
           </div>
         </button>
 
         <button class="neon-tile" data-route="/ai-tools">
-          <div class="neon-tile-icon" style="background:rgba(251,113,133,0.14);">🤖</div>
+          <div class="neon-tile-icon" style="background:#ede9fe;">🤖</div>
           <div>
             <div style="font-weight:800;font-size:0.96rem;">Trợ Lý AI Giáo Viên</div>
-            <div style="font-size:0.78rem;color:#94a3b8;">SKKN, Đề thi, 5512</div>
+            <div style="font-size:0.78rem;color:#64748b;">SKKN, Đề thi, 5512</div>
           </div>
         </button>
       </div>
@@ -96,7 +99,7 @@ export function renderHomePage(container, navigate) {
       <div id="catalog-section">
         <div class="filter-bar">
           <div class="filter-tabs" id="category-tabs">
-            <button class="filter-tab active" data-cat="all">⚡ Tất cả (${TOOLS_CATALOG.length})</button>
+            <button class="filter-tab active" data-cat="all">✨ Tất cả (${TOOLS_CATALOG.length})</button>
             <button class="filter-tab" data-cat="games">🎮 Trò chơi (${TOOLS_CATALOG.filter((t) => t.category === 'games').length})</button>
             <button class="filter-tab" data-cat="ai">🤖 Công cụ AI (${TOOLS_CATALOG.filter((t) => t.category === 'ai').length})</button>
             <button class="filter-tab" data-cat="utilities">⏱️ Tiện ích (${TOOLS_CATALOG.filter((t) => t.category === 'utilities').length})</button>
@@ -126,7 +129,7 @@ export function renderHomePage(container, navigate) {
 
     if (filtered.length === 0) {
       grid.innerHTML = `
-        <div style="grid-column:1/-1;text-align:center;padding:36px;border-radius:18px;background:var(--studio-surface);border:1px solid var(--studio-border);">
+        <div class="panel" style="grid-column:1/-1;text-align:center;padding:36px;">
           <div style="font-size:2rem;margin-bottom:8px;">🔍</div>
           <strong>Không tìm thấy công cụ "${escapeHtml(searchQuery)}"</strong>
         </div>
@@ -194,8 +197,8 @@ export function renderHomePage(container, navigate) {
           <p style="color:#475569;margin-top:0;">
             Học sinh truy cập đường dẫn bên dưới hoặc nhập mã PIN <strong>682026</strong> tại mục <em>Tham gia</em>.
           </p>
-          <div style="display:inline-flex;padding:16px 26px;background:#f8fafc;border:2px dashed #0891b2;border-radius:16px;margin:10px 0 14px;">
-            <div style="font-size:2.4rem;letter-spacing:6px;font-weight:800;color:#0e7490;">682026</div>
+          <div style="display:inline-flex;padding:16px 26px;background:#f8fafc;border:2px dashed #0284c7;border-radius:16px;margin:10px 0 14px;">
+            <div style="font-size:2.4rem;letter-spacing:6px;font-weight:800;color:#0369a1;">682026</div>
           </div>
           <div style="background:#f1f5f9;padding:10px 12px;border-radius:10px;font-size:0.84rem;word-break:break-all;margin-bottom:14px;">
             ${escapeHtml(joinUrl)}
